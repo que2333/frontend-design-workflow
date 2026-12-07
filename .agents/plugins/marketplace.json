@@ -1,0 +1,20 @@
+{
+  "name": "frontend-design-workflow",
+  "interface": {
+    "displayName": "前端设计工作流"
+  },
+  "plugins": [
+    {
+      "name": "frontend-design-workflow",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Design"
+    }
+  ]
+}

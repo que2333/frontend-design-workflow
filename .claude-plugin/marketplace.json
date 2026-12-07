@@ -1,0 +1,14 @@
+{
+  "name": "frontend-design-workflow",
+  "owner": {
+    "name": "que2333"
+  },
+  "plugins": [
+    {
+      "name": "frontend-design-workflow",
+      "source": "./",
+      "description": "通用前端设计工作流，随插件加载 Google Stitch MCP。"
+    }
+  ],
+  "description": "通用前端设计工作流，随插件加载 Google Stitch MCP。"
+}

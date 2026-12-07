@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "stitch": {
+      "url": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "${STITCH_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "STITCH_API_KEY",
+          "title": "Stitch API Key",
+          "description": "在 Google Stitch 的 Settings → API Keys 中创建或查看。",
+          "link": "https://stitch.withgoogle.com/"
+        }
+      ]
+    }
+  }
+}

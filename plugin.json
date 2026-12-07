@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "fdw",
+  "version": "1.1.0",
+  "description": "通用前端设计工作流，随插件加载 Google Stitch MCP。",
+  "displayName": "前端设计工作流",
+  "repository": "https://github.com/que2333/frontend-design-workflow"
+}
