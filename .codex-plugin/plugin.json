@@ -1,6 +1,6 @@
 {
   "name": "frontend-design-workflow",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "通用前端设计工作流，随插件加载 Google Stitch MCP。",
   "skills": "./skills/",
   "mcpServers": "./mcp/codex.json",

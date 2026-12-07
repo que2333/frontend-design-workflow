@@ -6,8 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/check-agy.mjs\" --host=claude",
-            "timeout": 30
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/check-plugin.mjs\" --host=claude --hook",
+            "timeout": 45
           }
         ]
       }

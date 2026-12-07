@@ -3,8 +3,8 @@
     "SessionStart": [
       {
         "type": "command",
-        "command": "node ./scripts/check-agy.mjs --host=antigravity",
-        "timeout": 30
+          "command": "node ./scripts/check-plugin.mjs --host=antigravity --hook",
+          "timeout": 45
       }
     ]
   }
