@@ -1,0 +1,11 @@
+{
+  "frontend-design-login": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./scripts/check-agy.mjs --host=antigravity",
+        "timeout": 30
+      }
+    ]
+  }
+}

@@ -1,9 +1,14 @@
 {
   "name": "frontend-design-workflow",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "通用前端设计工作流，随插件加载 Google Stitch MCP。",
   "skills": "./skills/",
   "mcpServers": "./mcp/codex.json",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./setup/SKILL.md"
+    }
+  },
   "interface": {
     "displayName": "前端设计工作流",
     "shortDescription": "前端设计工作流与 Google Stitch MCP",

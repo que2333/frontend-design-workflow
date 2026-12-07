@@ -8,7 +8,7 @@
 
 ## Gemini 生图
 
-- 用 `agy` 调用 Antigravity 的 `generate_image`，沿用已登录的 Google 账号。在当前项目中运行 `agy --version` 确认 CLI 可用。登录缺失时可通过交互式 `agy` 登录一次。需要 CLI 或登录时，简短指出缺项并跳过本次生图。[Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli) · [账号登录](https://antigravity.google/docs/install/?tab=cli)
+- 用 `agy` 调用 Antigravity 的 `generate_image`，沿用已登录的 Google 账号。首次安装的引导或启用后的首个会话会检查 `agy usage --json`。明确未登录时提示用户在终端运行 `agy` 完成 Google 账号登录，登录后可重新检查。单独导入本 Skill 时在首次使用检查。缺少 CLI、网络错误、超时或额度限制时，简短指出实际原因并按工具受限规则继续。[Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli) · [账号登录](https://antigravity.google/docs/install/?tab=cli)
 - 用非交互模式提交素材需求，请 CLI 调用 `generate_image` 并返回实际生成的文件路径。命令示例如下。按图片用途替换画面描述和文件名。[CLI 非交互模式](https://antigravity.google/docs/cli/headless/) · [内置生图工具](https://antigravity.google/docs/hooks/#interaction-and-media)
 
 ```sh
@@ -16,6 +16,7 @@ agy -p '调用内置 generate_image 生成一张 16:9 的灰白建筑照片。�
 ```
 
 - 为素材指定比例、焦点、光线、材质和响应式裁切空间。连续背景给文字侧留出低细节空间，使用能和容器底色平滑衔接的色调。检查返回路径是否指向可读的图片文件，再按项目的资产约定接入并验收。命令成功退出时也应检查图片文件。
+- 把本次生成结果返回的图片绝对路径记录在当前任务中。采用的图片放到项目既有资产目录，验证文件完整、引用正确且页面渲染成功后，删除对应的 agy 源文件。源路径已经是项目最终资产路径时保留该文件。未采用的本次生成图片在选定方案后删除。清理时逐个核对解析后的绝对路径和本次生成记录，用精确文件路径删除，保留项目交付所需的资产。临时提示词和为本次生成创建的中间文件一并清理。整个流程只保留交付所需的项目素材。
 - CLI 缺失、账号未登录、工具不可用、授权或额度受限时，跳过本次生图。装饰性背景可直接省略，沿用页面底色。
 
 ## React 组件与仪表板

@@ -1,6 +1,6 @@
 # frontend-design-workflow
 
-通用前端设计 Skill，涵盖页面构图、视觉素材、React 组件和交互验收。同一份 [Skill](skills/frontend-design-workflow/SKILL.md) 可供不同客户端使用。
+跨客户端前端设计插件，包含通用 [Skill](skills/frontend-design-workflow/SKILL.md)、Stitch MCP 和 agy 登录检查。同一份 Skill 也可独立导入。
 
 ## 安装 Skill 和 Stitch MCP
 
@@ -34,4 +34,8 @@ codex plugin add frontend-design-workflow@frontend-design-workflow
 
 ## Gemini 生图
 
-生图时调用本机的 [Antigravity CLI（agy）](https://antigravity.google/docs/getting-started/?tab=cli)，使用已登录的 Google 账号。CLI 或 Stitch 缺少授权或额度时，Skill 会跳过对应工具并继续实现。
+生图时调用本机的 [Antigravity CLI（agy）](https://antigravity.google/docs/getting-started/?tab=cli)，使用已登录的 Google 账号。
+
+登录检查需要 Node.js。Codex 通过插件安装引导执行检查，Claude Code 和 Antigravity 在启用后的首个会话检查，并在后续新会话复查。明确未登录时提示用户运行 `agy` 完成登录。单独导入 Skill 的客户端在首次使用检查。CLI 或 Stitch 缺少授权或额度时，Skill 会跳过对应工具并继续实现。
+
+图片采用后放到项目既有资产目录，验证引用和渲染成功，再从 agy 返回的源路径删除原文件。未采用的本次生成图片和临时中间文件也会清理，最终保留项目实际使用的素材。
