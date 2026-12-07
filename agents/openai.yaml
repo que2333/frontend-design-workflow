@@ -1,0 +1,1 @@
+interface:  display_name: "前端设计工作流"  short_description: "跨项目完成前端的构图设计、视觉素材、组件实现与交互验收"  default_prompt: "用 $frontend-design-workflow 根据当前项目和参考，通过 MCP 或官方程序化工具设计并实现可运行的前端。"
