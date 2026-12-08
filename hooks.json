@@ -1,11 +1,1 @@
-{
-  "frontend-design-login": {
-    "SessionStart": [
-      {
-        "type": "command",
-          "command": "node ./scripts/check-plugin.mjs --host=antigravity --hook",
-          "timeout": 45
-      }
-    ]
-  }
-}
+{}

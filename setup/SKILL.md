@@ -1,6 +1,7 @@
 ---
 name: frontend-design-setup
-description: 前端设计插件首次安装、授权变更或连接失败时，检查运行环境、Stitch MCP 和 agy 登录并引导恢复。
+description: 主动调用前端设计插件后，按需检查运行环境、Stitch MCP 和 agy 登录并引导恢复。
+disable-model-invocation: true
 ---
 
 ## 检查当前宿主
@@ -14,8 +15,8 @@ description: 前端设计插件首次安装、授权变更或连接失败时，�
 ## 授权只在需要时引导
 
 - **Codex** 使用启动宿主时继承的 `STITCH_API_KEY`。引导用户在 Stitch 的 Settings → API Keys 获取自己的密钥，在本机启动环境中设置。Windows 可通过系统的用户环境变量界面保存，macOS / Linux 在启动 Codex 的环境中设置。配置或变更后完整退出并重开 Codex。`restart_required` 表示 Windows 保存的用户变量和当前进程不同，单纯重新连接无法让旧进程获取新变量。
-- **Claude Code** 使用插件的敏感配置 `stitch_api_key`，在插件启用或配置界面输入。密钥由宿主安全存储并跨插件更新复用。钩子可从 `CLAUDE_PLUGIN_OPTION_STITCH_API_KEY` 读取，普通工具进程未收到此变量时以宿主 MCP 的实际调用验证。
-- **Antigravity** 使用插件的 `STITCH_API_KEY` 变量。进入 Customizations → Installed，启用前端设计工作流并在设置对话框填写。CLI 中可进入 `/plugin` 的 Installed 页并按空格启用。插件变量只保证替换进 MCP 配置，钩子未收到变量时返回 `host_verification_required`，随后通过宿主 MCP 验证。不要据此声称密钥缺失或让用户重新填写。
+- **Claude Code** 使用插件的敏感配置 `stitch_api_key`，在插件启用或配置界面输入。密钥由宿主安全存储。普通工具进程未收到 `CLAUDE_PLUGIN_OPTION_STITCH_API_KEY` 时，以宿主 MCP 的实际调用验证。
+- **Antigravity** 使用插件的 `STITCH_API_KEY` 变量。进入 Customizations → Installed，启用前端设计工作流并在设置对话框填写。CLI 中可进入 `/plugin` 的 Installed 页并按空格启用。脚本返回 `host_verification_required` 时，通过宿主 MCP 验证密钥实际生效情况。
 - **agy** 与 Stitch 分别授权。`login_required` 时请用户在交互终端运行 `agy` 完成 Google 账号登录。脚本返回 `executable` 且裸命令不可用时，用该路径启动，例如 PowerShell 的 `& '<返回的路径>'`。`missing` 时提供 [Antigravity CLI 官方安装入口](https://antigravity.google/docs/install/?tab=cli)。安装后检查 PATH 或使用安装器给出的绝对路径。登录需要用户操作，已有设计任务继续推进。
 
 密钥通过宿主的配置入口输入，不要求用户发在聊天中，不写入插件文件、项目文件、命令行参数或 Git。沿用已经完成的授权，插件升级保持宿主中的配置。不要自行修改宿主全局配置、代理或安装额外插件。

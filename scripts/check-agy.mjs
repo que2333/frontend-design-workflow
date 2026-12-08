@@ -2,7 +2,6 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
 
 export function findAgy(env = process.env, platform = process.platform) {
   const filename = platform === "win32" ? "agy.exe" : "agy";
@@ -56,22 +55,4 @@ export function classifyAgy(result) {
     return { status: "network_error", message: "agy 账号检查遇到网络或证书错误，请检查当前宿主的网络和代理设置。本次跳过生图。" };
   }
   return { status: "unknown", message: "暂时无法确认 agy 登录状态，可运行 agy usage --json 检查。本次按工具受限规则继续设计。" };
-}
-
-export function formatCheck(result, host) {
-  if (!host) return result;
-  if (result.status === "ready") return {};
-  const message = `前端设计插件的 agy 检查结果：${result.message} 请向用户显示这个提示，继续完成可独立推进的设计工作。`;
-  if (host === "antigravity") {
-    return { injectSteps: [{ systemMessage: { systemMessage: message } }] };
-  }
-  return {
-    systemMessage: result.message,
-    hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: message },
-  };
-}
-
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const host = process.argv.find((arg) => arg.startsWith("--host="))?.slice(7);
-  console.log(JSON.stringify(formatCheck(checkAgy(), host)));
 }

@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { classifyAgy, findAgy } from "./check-agy.mjs";
-import { checkStitch, classifyStitch, resolveStitchKey, formatPluginCheck, summarize } from "./check-plugin.mjs";
+import { checkStitch, classifyStitch, resolveStitchKey } from "./check-plugin.mjs";
 import { parseEventStream, proxyFor, postRpc } from "./stitch-transport.mjs";
 
 test("缺少密钥、旧进程环境和宿主专用凭据分别处理", () => {
@@ -147,11 +149,15 @@ test("Windows 未刷新 PATH 时仍能定位标准用户安装目录", () => {
   }
 });
 
-test("启动钩子保持继续设计，并通过对应宿主格式返回上下文", () => {
-  const checks = { stitch: { status: "host_verification_required", message: "通过宿主验证。" }, agy: { status: "ready" } };
-  const result = { status: summarize(checks), checks, continueDesign: true };
-  assert.equal(result.status, "degraded");
-  assert.ok(formatPluginCheck(result, "antigravity").injectSteps[0].systemMessage.systemMessage.includes("通过宿主验证"));
-  assert.equal(formatPluginCheck(result, "claude").hookSpecificOutput.hookEventName, "SessionStart");
-  assert.deepEqual(formatPluginCheck({ status: "ready" }, "claude"), {});
+test("插件包没有注册自动诊断，旧版启动命令也不注入结果", () => {
+  const readConfig = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+  assert.deepEqual(readConfig("../hooks.json"), {});
+  assert.equal(readConfig("../.claude-plugin/plugin.json").hooks, undefined);
+  assert.equal(readConfig("../.codex-plugin/plugin.json").extensions?.["com.openai"]?.onboardingSkill, undefined);
+
+  const scriptPath = fileURLToPath(new URL("./check-plugin.mjs", import.meta.url));
+  const output = execFileSync(process.execPath, [scriptPath, "--host=antigravity", "--hook"], {
+    encoding: "utf8", timeout: 3000, env: {},
+  });
+  assert.deepEqual(JSON.parse(output), {});
 });

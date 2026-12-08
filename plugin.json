@@ -1,12 +1,12 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "fdw",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "通用前端设计工作流，随插件加载 Google Stitch MCP。",
   "displayName": "前端设计工作流",
   "repository": "https://github.com/que2333/frontend-design-workflow",
   "suggestedPrompts": [
-    "检查前端设计插件的授权和连接，完成首次设置",
-    "使用前端设计工作流改进当前项目的界面"
+    "/frontend-design-workflow 检查授权和连接",
+    "/frontend-design-workflow 改进当前项目的界面"
   ]
 }

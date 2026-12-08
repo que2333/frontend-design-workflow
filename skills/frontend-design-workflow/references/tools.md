@@ -9,7 +9,7 @@
 
 ## Gemini 生图
 
-- 用 `agy` 调用 Antigravity 的 `generate_image`，沿用已登录的 Google 账号。首次安装的引导或启用后的首个会话会检查 `agy usage --json`。明确未登录时提示用户在终端运行 `agy` 完成 Google 账号登录，登录后可重新检查。单独导入本 Skill 时在首次使用检查。缺少 CLI、网络错误、超时或额度限制时，简短指出实际原因并按工具受限规则继续。[Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli) · [账号登录](https://antigravity.google/docs/install/?tab=cli)
+- 用 `agy` 调用 Antigravity 的 `generate_image`，沿用已登录的 Google 账号。首次需要生图时，用 `agy usage --json` 确认账号状态。明确未登录时提示用户在终端运行 `agy` 完成 Google 账号登录，登录后可重新检查。缺少 CLI、网络错误、超时或额度限制时，简短指出实际原因并按工具受限规则继续。[Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli) · [账号登录](https://antigravity.google/docs/install/?tab=cli)
 - 用非交互模式提交素材需求，请 CLI 调用 `generate_image` 并返回实际生成的文件路径。命令示例如下。按图片用途替换画面描述和文件名。[CLI 非交互模式](https://antigravity.google/docs/cli/headless/) · [内置生图工具](https://antigravity.google/docs/hooks/#interaction-and-media)
 
 ```sh

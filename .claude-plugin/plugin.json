@@ -1,8 +1,7 @@
 {
   "name": "frontend-design-workflow",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "通用前端设计工作流，随插件加载 Google Stitch MCP。",
-  "hooks": "./mcp/claude-hooks.json",
   "author": {
     "name": "que2333"
   },

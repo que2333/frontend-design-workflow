@@ -67,7 +67,7 @@ export async function checkStitch({ key, request = postRpc, env = process.env, t
   }
   try {
     const initialized = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: {
-      protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "frontend-design-workflow-check", version: "1.2.0" },
+      protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "frontend-design-workflow-check", version: "1.2.1" },
     } });
     const protocol = initialized.result.protocolVersion;
     if (!["2024-11-05", "2025-03-26", "2025-06-18"].includes(protocol)) return classifyStitch(426);
@@ -107,17 +107,13 @@ export async function checkPlugin(host) {
   return { status: summarize(checks), checks, continueDesign: true };
 }
 
-export function formatPluginCheck(result, host) {
-  if (!["claude", "antigravity"].includes(host)) return result;
-  if (result.status === "ready") return {};
-  const messages = Object.values(result.checks).filter((check) => check.status !== "ready").map((check) => check.message);
-  const message = `前端设计插件检查。${messages.join(" ")} 首次发现需要用户操作时简短提示，状态没有变化时沿用当前会话结果。继续完成可独立推进的设计。`;
-  if (host === "antigravity") return { injectSteps: [{ systemMessage: { systemMessage: message } }] };
-  return { hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: message } };
-}
-
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const host = process.argv.find((arg) => arg.startsWith("--host="))?.slice(7);
-  const result = await checkPlugin(host);
-  console.log(JSON.stringify(process.argv.includes("--hook") ? formatPluginCheck(result, host) : result));
+  const args = process.argv.slice(2);
+  if (args.includes("--hook")) {
+    // A running host can retain the 1.2.0 hook until it reloads the plugin.
+    console.log("{}");
+  } else {
+    const host = args.find((arg) => arg.startsWith("--host="))?.slice(7);
+    console.log(JSON.stringify(await checkPlugin(host)));
+  }
 }

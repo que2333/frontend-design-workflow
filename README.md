@@ -1,6 +1,6 @@
 # 前端设计工作流插件
 
-通用前端设计插件，包含设计 Skill、Google Stitch MCP、首次设置引导和连接诊断。使用 Stitch 规划版式，通过 Antigravity CLI 调用 Gemini 生图，按项目场景组合 shadcn/ui、React Bits、Lucide、Recharts 和 Motion，直接交付项目中的界面与交互。
+通用前端设计插件，包含手动调用的设计 Skill、Google Stitch MCP 和按需连接诊断。使用 Stitch 规划版式，通过 Antigravity CLI 调用 Gemini 生图，按项目场景组合 shadcn/ui、React Bits、Lucide、Recharts 和 Motion，直接交付项目中的界面与交互。
 
 ## 安装和授权
 
@@ -18,7 +18,7 @@ agy plugin install https://github.com/que2333/frontend-design-workflow
 
 ### Codex
 
-在终端运行以下命令。Codex 插件安装引导会检查环境并提示需要完成的设置。
+在终端运行以下命令。
 
 ```sh
 codex plugin marketplace add que2333/frontend-design-workflow
@@ -40,9 +40,11 @@ codex plugin add frontend-design-workflow@frontend-design-workflow
 
 可单独导入 [设计 Skill](skills/frontend-design-workflow)，MCP 需要由相应宿主管理。仅支持 Skill 的客户端无法自动加载其他宿主的插件配置。需要 Stitch 时按其官方文档接入一次，已有入口可直接复用。单独导入时完整复制该 Skill 目录即可。[Stitch MCP 接入](https://stitch.withgoogle.com/docs/mcp/setup/)
 
-## 首次检查与重新检查
+## 主动调用与连接检查
 
-首次安装后向助手发送「检查前端设计插件的授权和连接」。Codex 通过安装引导检查，Claude Code 和 Antigravity 通过会话启动钩子检查。在需要设计时，助手会使用当前宿主的 Stitch MCP 执行只读 `list_projects`，确认宿主加载、凭据替换和连接均可用。
+在 Antigravity 输入 `/frontend-design-workflow`，在 Codex 选择 `$frontend-design-workflow`，在 Claude Code 输入 `/frontend-design-workflow:frontend-design-workflow`。调用后附上设计任务，或附上「检查授权和连接」只运行诊断。普通会话无需执行插件的设计流程或登录检查。随插件安装的 Stitch MCP 仍由宿主管理并可独立显示在工具列表里。[Antigravity MCP 加载说明](https://antigravity.google/docs/mcp/#tool-loading-lazy-vs-eager)
+
+只有用到时才检查对应工具。Stitch 通过当前宿主的 MCP 执行只读 `list_projects`，agy 在需要生图时检查登录。只导入 Skill 的客户端，按其支持的手动调用方式触发。
 
 诊断也可从插件根目录手动运行。将 `--host=codex` 按实际客户端改为 `--host=claude` 或 `--host=antigravity`。
 
@@ -80,6 +82,8 @@ codex plugin add frontend-design-workflow@frontend-design-workflow
 ```
 
 其他宿主使用其插件更新入口。用户明确要求、授权变更或调用失败时再检查，同一设计会话内沿用已确认结果。
+
+在 Antigravity 手动覆盖更新时，使用新版的空 `hooks.json` 替换旧文件，清除旧版会话启动钩子。重启 App 并开启新会话后使用新配置。
 
 ## 工具受限与素材处理
 
